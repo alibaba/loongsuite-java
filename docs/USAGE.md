@@ -219,10 +219,10 @@ Exceptions inside hooks are caught by `SafeCompletionHook` and do not propagate.
 
 ## Runnable Example
 
-See [examples/README.md](../examples/README.md) for the Spring Boot demo covering 7 GenAI operations.
+The [basic REST example](../examples/basic-example/README.md) covers seven GenAI operations. Run it from the repository root with JDK 17 or later.
 
 ```bash
-mvn install -DskipTests
+mvn -pl examples/basic-example -am install -DskipTests
 export GENAI_API_KEY=sk-xxx
-cd examples && mvn spring-boot:run
+mvn -pl examples/basic-example spring-boot:run
 ```
