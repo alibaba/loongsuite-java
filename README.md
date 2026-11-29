@@ -52,7 +52,7 @@ Replace `${otel-util-genai.version}` and `${opentelemetry.version}` with the lat
     </dependency>
     <dependency>
         <groupId>io.opentelemetry</groupId>
-        <artifactId>opentelemetry-sdk</artifactId>
+        <artifactId>opentelemetry-sdk-extension-autoconfigure</artifactId>
     </dependency>
     <dependency>
         <groupId>io.opentelemetry</groupId>
@@ -70,7 +70,7 @@ def opentelemetryBomVersion = '...'   // opentelemetry-bom
 
 implementation platform("io.opentelemetry:opentelemetry-bom:${opentelemetryBomVersion}")
 implementation "com.alibaba.loongsuite:otel-util-genai:${otelUtilGenaiVersion}"
-implementation 'io.opentelemetry:opentelemetry-sdk'
+implementation 'io.opentelemetry:opentelemetry-sdk-extension-autoconfigure'
 implementation 'io.opentelemetry:opentelemetry-exporter-otlp'
 ```
 
