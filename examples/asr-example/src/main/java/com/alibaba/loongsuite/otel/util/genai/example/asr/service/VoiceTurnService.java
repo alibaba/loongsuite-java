@@ -48,7 +48,7 @@ import org.springframework.web.socket.WebSocketSession;
  *    ├─ generate_content {asr-model}   ← ASR, input=BlobPart(PCM); upload optional (see application.yml)
  *    ├─ chat {llm-model}               ← intent + reply (LlmService)
  *    ├─ execute_tool get_weather       ← optional (WeatherToolService)
- *    └─ generate_content {tts-model}   ← TTS, output=BlobPart(MP3); upload optional
+ *    └─ generate_content {tts-model}   ← TTS, output=BlobPart(WAV); upload optional
  * </pre>
  */
 @Service

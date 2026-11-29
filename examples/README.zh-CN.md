@@ -83,7 +83,7 @@ pip install websocket-client
 python examples/asr-example/scripts/ws_voice_client.py your-16k-mono.wav
 ```
 
-连接 `ws://localhost:8080/ws/asr` → 发送 PCM 二进制 → 文本 `END` → 接收 JSON + MP3。
+连接 `ws://localhost:8080/ws/asr`，依次发送 PCM 二进制数据和文本 `END`，即可接收 JSON 和 WAV 音频。客户端默认将音频保存到 `reply.wav`。
 
 ## CMS / OTLP
 
