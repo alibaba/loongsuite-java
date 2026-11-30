@@ -218,10 +218,10 @@ Hook 内异常由 `SafeCompletionHook` 捕获，不会传播到应用。
 
 ## 可运行示例
 
-见 [examples/README.zh-CN.md](../examples/README.zh-CN.md)，覆盖 7 种 GenAI 操作。
+使用 JDK 17 或更高版本，在仓库根目录运行覆盖 7 种 GenAI 操作的 [REST 示例](../examples/basic-example/README.zh-CN.md)。
 
 ```bash
-mvn install -DskipTests
+mvn -pl examples/basic-example -am install -DskipTests
 export GENAI_API_KEY=sk-xxx
-cd examples && mvn spring-boot:run
+mvn -pl examples/basic-example spring-boot:run
 ```
