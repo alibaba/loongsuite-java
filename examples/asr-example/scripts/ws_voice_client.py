@@ -44,7 +44,7 @@ def load_pcm(path: Path | None, use_stdin: bool) -> bytes:
         return wf.readframes(wf.getnframes())
 
 
-def run(url: str, pcm: bytes, out_mp3: Path, chunk_interval_s: float = CHUNK_INTERVAL_S) -> None:
+def run(url: str, pcm: bytes, out_wav: Path, chunk_interval_s: float = CHUNK_INTERVAL_S) -> None:
     ws = websocket.create_connection(url, timeout=120)
     try:
         connected = json.loads(ws.recv())
@@ -72,8 +72,8 @@ def run(url: str, pcm: bytes, out_mp3: Path, chunk_interval_s: float = CHUNK_INT
                 raise SystemExit(msg.get("message", "unknown error"))
 
         if audio:
-            out_mp3.write_bytes(audio)
-            print(f"Saved TTS audio: {out_mp3} ({len(audio)} bytes)")
+            out_wav.write_bytes(audio)
+            print(f"Saved TTS audio: {out_wav} ({len(audio)} bytes)")
     finally:
         ws.close()
 
@@ -90,7 +90,7 @@ def main() -> None:
         help="Seconds between PCM chunks (default: 0.1, helps streaming ASR)",
     )
     parser.add_argument(
-        "--out", default="reply.mp3", type=Path, help="Output MP3 path (default: reply.mp3)"
+        "--out", default="reply.wav", type=Path, help="Output WAV path (default: %(default)s)"
     )
     args = parser.parse_args()
 
